@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgemind-voice"
+version = "0.1.0"
+description = "High-performance, local AI voice synthesis, zero-shot voice cloning, and real-time streaming audio engine for Python & edge devices."
+readme = "README.md"
+authors = [
+    { name = "EdgeMind Core Team", email = "core@edgemind.dev" }
+]
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+]
+keywords = [
+    "ai-voice",
+    "voice-cloning",
+    "text-to-speech",
+    "tts",
+    "speech-synthesis",
+    "zero-shot-cloning",
+    "streaming-audio",
+    "edge-ai",
+    "local-ai",
+    "edgemind",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=2.0.0"]
+system = ["psutil>=5.9.0"]
+all = ["torch>=2.0.0", "psutil>=5.9.0"]
+
+[project.scripts]
+edgemind-voice = "edgemind_voice.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/VikasPatel22/EdgeMind-Voice"
+Repository = "https://github.com/VikasPatel22/EdgeMind-Voice"
+"Bug Tracker" = "https://github.com/VikasPatel22/EdgeMind-Voice/issues"

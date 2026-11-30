@@ -1,0 +1,5 @@
+# EdgeMind-Voice Core Dependencies
+# Core engine has ZERO mandatory external dependencies (pure Python DSP).
+# Optional performance acceleration libraries:
+# torch>=2.0.0
+# psutil>=5.9.0
