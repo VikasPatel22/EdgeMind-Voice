@@ -27,6 +27,16 @@ class VoiceProfile:
     energy_variance: float
     sample_rate: int
 
+    @property
+    def pitch_f0(self) -> float:
+        """Alias for fundamental_pitch_hz."""
+        return self.fundamental_pitch_hz
+
+    @property
+    def gender(self) -> str:
+        """Heuristic gender classification from fundamental pitch."""
+        return "male" if self.fundamental_pitch_hz < 165.0 else "female"
+
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
 

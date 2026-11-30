@@ -41,22 +41,43 @@ class VoiceEngine:
         """List all available preset voices with acoustic metadata."""
         return list_presets()
 
+    def create_profile(
+        self,
+        reference_audio: Union[str, Path, bytes],
+        speaker_name: Optional[str] = None,
+    ) -> VoiceProfile:
+        """
+        Extract zero-shot acoustic features and create a VoiceProfile.
+        """
+        if isinstance(reference_audio, bytes):
+            return self.cloner.clone_from_bytes(reference_audio, speaker_name=speaker_name or "clone")
+        return self.cloner.clone_from_file(reference_audio, speaker_name=speaker_name)
+
     def generate(
         self,
         text: str,
-        voice: str = "female_pro",
+        voice: Union[str, VoiceProfile] = "female_pro",
         speed: float = 1.0,
         pitch: float = 1.0,
     ) -> EdgeMindAudio:
         """
-        Synthesize speech audio from text using a voice preset.
-        
-        Args:
-            text: Text to speak.
-            voice: Voice preset ID (e.g. 'male_deep', 'female_pro', 'ai_robot', 'child').
-            speed: Playback speed multiplier (0.5 to 2.0).
-            pitch: Pitch shift factor (0.5 to 2.0).
+        Synthesize speech audio from text using a voice preset or cloned VoiceProfile.
         """
+        if isinstance(voice, VoiceProfile):
+            raw_pcm = self._synthesize_pcm(
+                text=text,
+                base_pitch_factor=voice.formant_shift * pitch,
+                speed=voice.tempo_factor * speed,
+                warmth=voice.spectral_warmth,
+                is_robotic=False,
+            )
+            return EdgeMindAudio(
+                raw_pcm=raw_pcm,
+                sample_rate=self.sample_rate,
+                voice_id=f"cloned_{voice.speaker_name}",
+                text=text,
+            )
+
         preset = get_preset(voice)
         effective_pitch = preset.pitch * pitch
         effective_speed = preset.speed * speed
