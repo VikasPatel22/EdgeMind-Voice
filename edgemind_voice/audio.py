@@ -42,6 +42,11 @@ class EdgeMindAudio:
         total_samples = len(self.raw_pcm) / bytes_per_sample
         return total_samples / self.sample_rate if self.sample_rate else 0.0
 
+    @property
+    def duration(self) -> float:
+        """Alias for duration_seconds."""
+        return self.duration_seconds
+
     def to_wav_bytes(self) -> bytes:
         """Serialize the raw PCM audio into a standard RIFF/WAV binary stream."""
         if self._wav_bytes is not None:
